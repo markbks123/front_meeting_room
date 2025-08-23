@@ -2,7 +2,7 @@ import { defineRouting } from "next-intl/routing";
 
 export const routing = defineRouting({
   locales: ["en", "th"],
-  defaultLocale: "th",
+  defaultLocale: "en",
   localePrefix: "as-needed", // หรือ 'as-needed' หรือ 'never' หรือ 'always'
   pathnames: {
     "/": "/",
@@ -10,6 +10,10 @@ export const routing = defineRouting({
       en: "/login",
       th: "/login",
     },
+    "/calendar":{
+      en: "/calendar",
+      th: "/calendar",
+    }
   },
   localeDetection: false,
 });

@@ -1,10 +1,14 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
+import './globals.css';
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { routing } from "@/i18n/routing";
 import { notFound } from "next/navigation";
 
+
+
+import { Provider as ReduxProvider } from "react-redux";
+import Providers from "./providers";
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -33,10 +37,15 @@ export default async function LocaleLayout({
     notFound();
   }
 
+  const messages = (await import(`../../../messages/${locale}.json`)).default
   return (
     <html lang={locale}>
       <body>
-        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+      <Providers locale={locale}  messages={ messages}>
+      {children}
+      </Providers>
+      
+         
       </body>
     </html>
   );
